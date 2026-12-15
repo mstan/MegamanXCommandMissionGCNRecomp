@@ -11,17 +11,39 @@
   "application": {
     "executable": "MegaManXCommandMission",
     "profile_name": "MegaManXCommandMission",
-    "players": 1,
+    "pipeline_manifest": "shaders/pipelines.json",
+    "players": 2,
     "native_fps": 60,
-    "internal_scale": 1,
-    "interpolation_fps": 60,
-    "widescreen": false,
+    "internal_scale": 2,
+    "interpolation_fps": 120,
+    "widescreen": true,
     "receipt": "integrated-title/build.json"
   },
   "build": {
     "recipe": "function-native",
     "selections": {
       "firmware_cpu": "module"
+    },
+    "gba_link": {
+      "ports": 2,
+      "accessory_port": 2,
+      "file": "data/bin/gbaradar.bin",
+      "sha256": "31acb726113c2461fbde025ba69aaa8a24e34e8f37ee4d3e1cfd32e9f4f48be2",
+      "expand": {
+        "offset": 23136,
+        "address": "0x02010000",
+        "sha256": "c61158cac2895ff27c30b96e0f7b894a028283de16dc56894b7dad0bd51faae0"
+      },
+      "entries": {
+        "0x020000e0": "arm",
+        "0x02010000": "arm",
+        "0x0201003c": "arm",
+        "0x02010c18": "thumb"
+      }
+    },
+    "hooks": "runtime/hooks.py",
+    "sources": {
+      "DR_NATIVE_TITLE_HUD_SOURCE": "runtime/presentation.c"
     },
     "function_arguments": [
       "function_native.pad_read",
