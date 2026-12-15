@@ -8,7 +8,7 @@ body resumes at a call-return point.
 """
 from native_hook_codegen import wrap_bodies
 
-ANCHOR_RIGHT, ANCHOR_LEFT = 1, 2
+ANCHOR_RIGHT, ANCHOR_LEFT, ANCHOR_FILL = 1, 2, 3
 
 
 def after_dol(output, profile, options):
@@ -39,6 +39,7 @@ def after_dol(output, profile, options):
         "0x800F71D4": module(ANCHOR_LEFT),   # battle party status
         "0x800F5DDC": module(ANCHOR_RIGHT),  # battle turn order
         "0x800F57E0": module(ANCHOR_RIGHT),  # battle commands
+        "0x8010BA9C": module(ANCHOR_FILL),   # battle-entry transition (EFB copy)
     }
     for address in (
         "0x80013E10",  # projection setter (fov > 0: C_MTXFrustum from 806A8264/68)

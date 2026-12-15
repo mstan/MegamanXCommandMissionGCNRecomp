@@ -31,8 +31,10 @@
  * index, and the executor runs it in a view anchored the same way, inside
  * the open centered view. Anchored modules: the field radar (8006DD9C,
  * right) and the battle HUD: party status (800F71D4, left), turn order
- * (800F5DDC, right) and commands (800F57E0, right). Target brackets over
- * actors (800D0C8C) follow the 3D view and stay centered. The executor
+ * (800F5DDC, right) and commands (800F57E0, right). The battle-entry
+ * transition (8010BA9C) draws a copy of the whole EFB in 2D and is
+ * stretched to the window. Target brackets over actors (800D0C8C) follow
+ * the 3D view and stay centered. The executor
  * clears the pool when it finishes, and so do we. A solid box spanning the
  * full EFB width (fades, cutscene bars) fills the window. */
 #include "backend/native_function_abi.h"
@@ -84,7 +86,7 @@ static const float extent_base[4]={-80.f,80.f,-80.f,80.f};
 #define BOX_X1          0x8u
 #define BOX_X2          0xCu
 
-enum { ANCHOR_NONE, ANCHOR_RIGHT, ANCHOR_LEFT };
+enum { ANCHOR_NONE, ANCHOR_RIGHT, ANCHOR_LEFT, ANCHOR_FILL };
 #define CONTEXT_DEPTH 8u
 
 enum { SCOPE_NONE, SCOPE_CENTER, SCOPE_RADAR };
@@ -194,10 +196,10 @@ void mmx_task_begin(DrNativeCpu *cpu,u8 *mem,u32 task) {
     if (view.task_open || task<TASK_POOL || task>=TASK_POOL+TASK_SIZE*TASK_COUNT) return;
     const float ratio=pixel_aspect();
     if (ratio<=1.f) return;
-    if (full_width_box(cpu,mem,task)) {
+    const u8 anchor=view.task_anchor[(task-TASK_POOL)/TASK_SIZE];
+    if (anchor==ANCHOR_FILL || full_width_box(cpu,mem,task)) {
         view.task_token=dr_native_ui_view_begin(cpu,1.f,0.f);
     } else {
-        const u8 anchor=view.task_anchor[(task-TASK_POOL)/TASK_SIZE];
         if (anchor==ANCHOR_NONE) return;
         view.task_token=dr_native_ui_view_begin(cpu,ratio,anchor==ANCHOR_LEFT ? -1.f : 1.f);
     }

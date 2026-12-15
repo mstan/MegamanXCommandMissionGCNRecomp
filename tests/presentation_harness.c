@@ -7,6 +7,7 @@
  *   clang -std=c11 -Wall -Wextra -I<engine>/third_party/lle/recompiler/src \
  *         -I<engine>/include tests/presentation_harness.c -o harness
  */
+#include <math.h>
 #include "../runtime/presentation.c"
 #include <stdio.h>
 #include <stdlib.h>
@@ -156,6 +157,11 @@ static void anchored_tasks(void) {
         mmx_task_end(&cpu);
         CHECK(depth==1,"task %u: end left depth %u",i,depth);
     }
+    /* The battle-entry transition fills the window unscaled. */
+    mmx_context_begin(ANCHOR_FILL); allocate(8); mmx_context_end();
+    sprite_task(8); mmx_task_begin(&cpu,mem,task_at(8));
+    CHECK(depth==2 && cur_s==1.f && cur_a==0.f,"fill: depth %u scale %g",depth,cur_s);
+    mmx_task_end(&cpu);
     /* A pointer outside the pool is ignored. */
     mmx_task_begin(&cpu,mem,0x80001000u); CHECK(depth==1,"foreign task opened a view");
     mmx_task_end(&cpu);
