@@ -12,9 +12,9 @@
     "executable": "MegaManXCommandMission",
     "profile_name": "MegaManXCommandMission",
     "players": 1,
-    "native_fps": 30,
+    "native_fps": 60,
     "internal_scale": 1,
-    "interpolation_fps": 30,
+    "interpolation_fps": 60,
     "widescreen": false,
     "receipt": "integrated-title/build.json"
   },

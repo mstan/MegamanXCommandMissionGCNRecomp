@@ -14,6 +14,19 @@ builds nothing from any other copy of the game.
 
 This first version presents the game as the original does.
 
+Memory cards live in the launcher profile. A card or `.gci` save chosen with
+**Browse** under Memory Card A or B is copied into a new card image there,
+so a downloaded save can be loaded from the game's Load screen.
+
+## Status
+
+Milestone 1 (faithful port) is complete. Checked on the development build:
+boot, the opening movie and cutscenes, the first area, normal battles
+(attacks, sub weapons, Defense, results), the field menu, and a late-game
+save (Scenario 10) loading from Memory Card A into the hub. The game renders
+every 60 Hz field and stays native after boot. Widescreen, frame
+interpolation, internal resolution and the GBA link radar are milestone 2.
+
 ## Developer build
 
 Initialize the submodules recursively. Use the engine's Windows build
