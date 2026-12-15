@@ -85,6 +85,11 @@ static const float extent_base[4]={-80.f,80.f,-80.f,80.f};
 #define TASK_BOX        0x80034618u
 #define BOX_X1          0x8u
 #define BOX_X2          0xCu
+/* 80035C60 queues a four-vertex strip for 80034148 to draw. */
+#define TASK_QUAD       0x80034148u
+#define QUAD_VERTICES   0x10u
+#define QUAD_MODE       0x14u
+#define VERTEX_SIZE     0x18u
 
 enum { ANCHOR_NONE, ANCHOR_RIGHT, ANCHOR_LEFT, ANCHOR_FILL };
 #define CONTEXT_DEPTH 8u
@@ -191,13 +196,34 @@ static bool full_width_box(DrNativeCpu *cpu,u8 *mem,u32 task) {
     return x1<=0 && x2>=(int16_t)MMX_SCANOUT_W;
 }
 
+/* The dialogue backdrop is a camera-facing black strip under the widened
+ * perspective. Its queueing module also submits the NPC, and other scenes
+ * use this same draw function for world geometry. Match only the backdrop. */
+static bool dialogue_dim(DrNativeCpu *cpu,u8 *mem,u32 task) {
+    if (WORD(task+TASK_FUNCTION)!=TASK_QUAD ||
+        dr_native_memory_read(cpu,mem,task+QUAD_MODE,2,true,cpu->work)!=1u) return false;
+    const u32 vertices=WORD(task+QUAD_VERTICES);
+    if (vertices<0x80000000u || vertices>0x81800000u-4u*VERTEX_SIZE || (vertices&3u)) return false;
+    if (WORD(vertices+0xCu)!=0x0000007Fu) return false;
+    for (u32 i=0;i<4u;++i) {
+        const u32 v=vertices+i*VERTEX_SIZE;
+        if (WORD(v)!=bits_of((i&1u) ? 2000.f : -2000.f) ||
+            WORD(v+4u)!=bits_of((i&2u) ? 2000.f : -2000.f) ||
+            WORD(v+8u)!=bits_of(0.f)) return false;
+    }
+    return true;
+}
+
 /* Executor, before task->func(task). */
 void mmx_task_begin(DrNativeCpu *cpu,u8 *mem,u32 task) {
     if (view.task_open || task<TASK_POOL || task>=TASK_POOL+TASK_SIZE*TASK_COUNT) return;
     const float ratio=pixel_aspect();
     if (ratio<=1.f) return;
     const u8 anchor=view.task_anchor[(task-TASK_POOL)/TASK_SIZE];
-    if (anchor==ANCHOR_FILL || full_width_box(cpu,mem,task)) {
+    if (dialogue_dim(cpu,mem,task)) {
+        /* Cancel the frustum expansion for this strip until mmx_task_end. */
+        view.task_token=dr_native_ui_view_begin(cpu,1.f/ratio,0.f);
+    } else if (anchor==ANCHOR_FILL || full_width_box(cpu,mem,task)) {
         view.task_token=dr_native_ui_view_begin(cpu,1.f,0.f);
     } else {
         if (anchor==ANCHOR_NONE) return;

@@ -7,10 +7,11 @@ in the launcher.
 
 ## Playing
 
-You supply your own Mega Man X: Command Mission (USA) disc image as a full
-1,459,978,240-byte ISO (Redump SHA-1
-`98fafeb1fbe04dfec9a4ff1d0c159627bb288aad`). The launcher verifies it and
-builds nothing from any other copy of the game.
+Extract the Windows release ZIP and open `MegaManXCommandMission.exe`.
+Select your original USA revision 0 disc and matching GameCube IPL, then
+press **Play**. The game code is already compiled. The reference ISO is
+1,459,978,240 bytes (Redump SHA-1
+`98fafeb1fbe04dfec9a4ff1d0c159627bb288aad`).
 
 ### Display
 
@@ -19,8 +20,8 @@ Choose **Mods → GameCube Display → Widescreen** to follow the window
 off for the original 4:3 view. Widescreen widens the field and battle
 camera and its culling. The field radar and the battle HUD sit at the screen
 edges: party status on the left, turn order and commands on the right.
-Menus, dialogue, shops, save screens and movies keep their 4:3 shape in the
-center. Fades and cutscene bars fill the window.
+Menus, dialogue, shops, save screens and movies keep their original proportions.
+Dialogue shading, battle transitions, fades and cutscene bars fill the window.
 
 **GameCube internal resolution** renders at 1× to 4× (default 2×).
 **GameCube frame interpolation** presents at 60 or 120 fps (default 120)
@@ -45,19 +46,6 @@ aspect ratio. Fit to screen applies to the main game only.
 Memory cards live in the launcher profile. A card or `.gci` save chosen with
 **Browse** under Memory Card A or B is copied into a new card image there,
 so a downloaded save can be loaded from the game's Load screen.
-
-## Status
-
-Milestone 1 (faithful port) is complete. Checked on the development build:
-boot, the opening movie and cutscenes, the first area, normal battles
-(attacks, sub weapons, Defense, results), the field menu, and a late-game
-save (Scenario 10) loading from Memory Card A into the hub. The game renders
-every 60 Hz field and stays native after boot.
-
-Milestone 2 (presentation and the GBA link) is in progress. Checked:
-widescreen in the field, battles, menus, cutscenes and the title screen at
-16:9. The Treasure Radar client transfers and starts on the GBA, but the
-handheld runtime does not yet provide every BIOS service it needs.
 
 ## Developer build
 
