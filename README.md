@@ -2,14 +2,14 @@
 
 This private GameCube title uses [gcnllr](https://github.com/mstan/gcnllr)
 and the shared recomp-ui launcher. It targets the original USA disc
-(`GXRE08`, revision 0). Select the matching disc image and GameCube IPL
-in the launcher.
+(`GXRE08`, revision 0).
 
 ## Playing
 
 Extract the Windows release ZIP and open `MegaManXCommandMission.exe`.
-Select your original USA revision 0 disc and matching GameCube IPL, then
-press **Play**. The game code is already compiled. The reference ISO is
+Select your original USA revision 0 disc and press **Play**. Builds from
+this revision boot directly from the disc. Older downloads may still ask
+for a matching GameCube IPL. The game code is already compiled. The reference ISO is
 1,459,978,240 bytes (Redump SHA-1
 `98fafeb1fbe04dfec9a4ff1d0c159627bb288aad`).
 
@@ -51,16 +51,17 @@ so a downloaded save can be loaded from the game's Load screen.
 
 Initialize the submodules recursively. Use the engine's Windows build
 environment and keep the work and cache directories outside this checkout.
-The firmware directory contains the original `ipl.bin`, `dsp_rom.bin` and
-`dsp_coef.bin`. Set the paths below to your own inputs and output directories.
+Install stable Rust and Cargo on the build machine. The engine builds the
+shared decoder for the Treasure Radar during generation. Set the paths
+below to your own input and output directories.
 
 ```powershell
 git submodule update --init --recursive
-python gcnllr/tools/title.py --title title.json build --quality release --disc "$disc" --bios "$firmware" --work-root "$work" --cache "$cache" --jobs $jobs
+python gcnllr/tools/title.py --title title.json build --quality release --disc "$disc" --work-root "$work" --cache "$cache" --jobs $jobs
 python gcnllr/tools/title.py --title title.json package --work-root "$work" --output "$output"
 ```
 
-The engine verifies the disc and boot regions against `title.json` and
+The engine verifies the disc against `title.json` and
 generates native code from the original executable. No public
 decompilation exists for this game, so there is no annotation overlay. The
 `function_native` addresses are the SDK's PADRead entry, the
