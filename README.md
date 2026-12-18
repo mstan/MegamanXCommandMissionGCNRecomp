@@ -1,6 +1,17 @@
 # Mega Man X: Command Mission
 
-This private GameCube title uses [gcnllr](https://github.com/mstan/gcnllr)
+> [!WARNING]
+> **Early preview — playtesters wanted**
+>
+> This game boots and appears to run well, but hasn’t been tested from start to finish.
+>
+> We’re sharing the source to show what [gcnllr](https://github.com/mstan/gcnllr) can do and find early playtesters. Build from source or [join RAID](https://discord.gg/Ad9BwSzctP) to request a playtest build.
+
+![Mega Man X: Command Mission gameplay](docs/preview/01-choosing-an-attack.jpg)
+
+<a href="docs/preview/02-exploring-the-corridor.jpg"><img src="docs/preview/02-exploring-the-corridor.jpg" width="49%" alt="Mega Man X: Command Mission — exploring the corridor"></a> <a href="docs/preview/03-battle.jpg"><img src="docs/preview/03-battle.jpg" width="49%" alt="Mega Man X: Command Mission — battle"></a>
+
+This GameCube title uses [gcnllr](https://github.com/mstan/gcnllr)
 and the shared recomp-ui launcher. It targets the original USA disc
 (`GXRE08`, revision 0).
 
@@ -8,7 +19,7 @@ and the shared recomp-ui launcher. It targets the original USA disc
 
 Extract the Windows release ZIP and open `MegaManXCommandMission.exe`.
 Select your original USA revision 0 disc and press **Play**. Builds from
-this revision boot directly from the disc. Older downloads may still ask
+this revision boot directly from the disc. Older playtest builds may still ask
 for a matching GameCube IPL. The game code is already compiled. The reference ISO is
 1,459,978,240 bytes (Redump SHA-1
 `98fafeb1fbe04dfec9a4ff1d0c159627bb288aad`).
@@ -93,3 +104,13 @@ runtime.
 
 Generated code, extracted data, firmware, recordings and memory cards stay
 outside this repository.
+
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
